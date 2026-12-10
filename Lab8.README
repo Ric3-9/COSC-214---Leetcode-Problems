@@ -1,0 +1,47 @@
+1.1
+Edge Name | Connects (Node a - Node b)
+------------------
+a         | U - V
+b         | V - Z
+c         | V - V
+d         | W - Z
+e         | X - Z
+f         | W - X
+g         | U - W
+h         | W - Y
+j         | U - Y
+------------------
+
+1.2
+Node Name | Neighbors                  | Degree
+-------------------------------------------------
+U         | [V, W, Y]                  | 3
+V         | [U, V, Z] (or [U, V, V, Z] ) | 3 (or 4)
+W         | [U, X, Y, Z]               | 4
+X         | [W, Z]                     | 2
+Y         | [U, W]                     | 2
+Z         | [V, W, X]                  | 3
+-------------------------------------------------
+
+public static Map<String, List<String>> buildGraphUVWXYZ() {
+    Map<String, List<String>> graph = new HashMap<>();
+    for (String node : new String[]{"U","V","W","X","Y","Z"}) graph.put(node, new ArrayList<>());
+
+    graph.get("U").add("V"); graph.get("V").add("U");
+    graph.get("V").add("Z"); graph.get("Z").add("V");
+    graph.get("V").add("V"); 
+    graph.get("W").add("Z"); graph.get("Z").add("W");
+    graph.get("X").add("Z"); graph.get("Z").add("X");
+    graph.get("W").add("X"); graph.get("X").add("W");
+    graph.get("U").add("W"); graph.get("W").add("U");
+    graph.get("W").add("Y"); graph.get("Y").add("W");
+    graph.get("U").add("Y"); graph.get("Y").add("U");
+    
+    return graph;
+}
+
+1.2 (0.05)
+The space complexity of an adjacency list is O(V + E).
+Each edge appears twice in an undirected adjacency list, because if u is connected to v, then v is also connected to u.
+
+1.3
