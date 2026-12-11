@@ -4,7 +4,7 @@
 | :--- | :--- |
 | a | U — V |
 | b | V — Z |
-| c | V — V (self-loop) |
+| c | V — V |
 | d | W — Z |
 | e | X — Z |
 | f | W — X |
@@ -23,7 +23,7 @@
 | Y | [U, W] | 2 |
 | Z | [V, W, X] | 3 |
 
-A self-loop adds 2 to a vertex's degree in standard graph theory, or 1 to the list size if added once.
+A self-loop (V - V) adds 2 to a vertex's degree, or 1 if counted once.
 
 ```java
 public static Map<String, List<String>> buildGraphUVWXYZ() {
@@ -42,7 +42,7 @@ public static Map<String, List<String>> buildGraphUVWXYZ() {
 }
 ```
 
-Reflection: Space complexity is O(V + E) because we store V lists and 2E total neighbor entries. Each edge appears twice because undirected edges work in both directions.
+Reflection: Space complexity is O(V + E) because we store V amount of lists and 2E number of neighbor entries. Each edge appears twice because undirected edges work in both directions.
 
 ## Section 1.3
 
@@ -72,7 +72,7 @@ public static int[][] buildMatrix() {
 }
 ```
 
-Reflection: The matrix has 36 cells total and 17 non-zero cells (16 without the self-loop). Because most cells are empty 0s, an adjacency list saves memory on sparse graphs.
+Reflection: The matrix has 36 cells total and 17 non-zero cells. Because most cells are empty 0s, an adjacency list saves memory.
 
 ## Section 1.4
 
@@ -83,7 +83,7 @@ Reflection: The matrix has 36 cells total and 17 non-zero cells (16 without the 
 | List neighbors of u | O(deg(u)) | O(V) |
 | Full traversal | O(V + E) | O(V^2) |
 
-Reflection: Checking one edge costs O(deg(u)) on the list and O(1) on the matrix; listing neighbors costs O(deg(u)) on the list and O(V) on the matrix. Choose an adjacency list for sparse graphs because it avoids wasting O(V^2) space on empty cells.
+Reflection: Checking one edge costs O(deg(u)) on the list and O(1) on the matrix; listing neighbors costs O(deg(u)) on the list and O(V) on the matrix. Choose an adjacency list because it avoids wasting O(V^2) space on empty cells.
 
 ## Section 1.5
 
@@ -212,7 +212,7 @@ for (int neighbor = 0; neighbor < matrix.length; neighbor++) {
 | Time | O(V + E) | Each node is queued once; each edge is checked at most twice. |
 | Space | O(V) | The visited set and queue hold at most V nodes. |
 
-Reflection: Marking nodes visited upon enqueuing prevents duplicate entries in the queue. Marking on dequeue lets multiple neighbors enqueue the same node before it is processed, wasting memory and time.
+Reflection: Marking nodes visited on enqueue prevents duplicate entries in the queue. Marking on dequeue lets multiple neighbors enqueue the same node before it is processed.
 
 ## Coding Quiz
 
