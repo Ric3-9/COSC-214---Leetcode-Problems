@@ -1,6 +1,6 @@
 ## Section 1.1
 
-| Edge | Node 1 - Node 2 |
+| Edge | Links |
 | :--- | :--- |
 | a | U — V |
 | b | V — Z |
@@ -23,10 +23,10 @@
 | Y | [U, W] | 2 |
 | Z | [V, W, X] | 3 |
 
-Note: A self-loop adds 2 to a vertex's degree in standard graph theory, or 1 to the list size if added once.
+A self-loop adds 2 to a vertex's degree in standard graph theory, or 1 to the list size if added once.
 
 ```java
-public static Map<String, List<String>> buildGraph() {
+public static Map<String, List<String>> buildGraphUVWXYZ() {
     Map<String, List<String>> graph = new HashMap<>();
     for (String node : new String[]{"U","V","W","X","Y","Z"}) graph.put(node, new ArrayList<>());
     /* a */ graph.get("U").add("V"); graph.get("V").add("U");
@@ -123,8 +123,7 @@ Knowledge Check:
 
 ## Section 2.3
 
-Trace 1 (BFS from node 1):
-
+Trace 1:
 | Step | Dequeue | Enqueued | Queue |
 | :--- | :---: | :---: | :---: |
 | Init | — | — | [1] |
@@ -133,17 +132,16 @@ Trace 1 (BFS from node 1):
 | 3 | 3 | none | [4] |
 | 4 | 4 | none | [] |
 
-Order: 1 2 3 4
+Order: 1, 2, 3, 4
 
-Trace 2 (BFS from node 0 on Section 1.5 graph):
-
+Trace 2:
 | Step | Dequeue | Enqueued | Queue |
 | :--- | :---: | :---: | :---: |
 | Init | — | — | [0] |
 | 1 | 0 | 1, 2 | [1, 2] |
 | 2 | 1 | 3 | [2, 3] |
-| 3 | 2 | none | [3] |
-| 4 | 3 | none | [] |
+| 3 | 2 | - | [3] |
+| 4 | 3 | - | [] |
 
 Order: 0, 1, 2, 3. Nodes 4 and 5 are never visited because they are disconnected from node 0.
 
