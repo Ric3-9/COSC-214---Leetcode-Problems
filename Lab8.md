@@ -1,4 +1,4 @@
-### Section 1.1 — Confirmed Edge List
+# Section 1.1 — Confirmed Edge List
 
 From the graph diagram (note: edge c is a self-loop on node V):
 
@@ -16,7 +16,7 @@ From the graph diagram (note: edge c is a self-loop on node V):
 
 ---
 
-### Section 1.2 — Adjacency List
+# Section 1.2 — Adjacency List
 
 | Node | Neighbors | Degree |
 | :--- | :--- | :--- |
@@ -29,7 +29,7 @@ From the graph diagram (note: edge c is a self-loop on node V):
 
 Note: In standard graph theory, a self-loop contributes 2 to a vertex's degree, while a simple adjacency list implementation adding V once results in a list size of 3.
 
-#### Java Implementation (buildGraphUVWXYZ)
+Java Implementation (buildGraphUVWXYZ)
 
 ```java
 public static Map<String, List<String>> buildGraphUVWXYZ() {
@@ -52,14 +52,12 @@ public static Map<String, List<String>> buildGraphUVWXYZ() {
 }
 ```
 
-#### Reflection 1.2
+# Reflection 1.2
 The space complexity of an adjacency list is O(V + E), because it stores one list reference for each of the V vertices and a total of 2E neighbor entries across all lists. Each edge appears twice in an undirected adjacency list because the relationship is bidirectional—if u is connected to v, then v is also connected to u, so we must be able to traverse the edge starting from either endpoint.
 
 ---
 
-### Section 1.3 — Adjacency Matrix
-
-(Note: For the self-loop c at V(1), matrix[1][1] is set to 1. If self-loops are excluded per the definition note, set matrix[1][1] to 0.)
+# Section 1.3 — Adjacency Matrix
 
 |  | U (0) | V (1) | W (2) | X (3) | Y (4) | Z (5) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -89,12 +87,12 @@ public static int[][] buildMatrix() {
     return matrix;
 }
 ```
-#### Reflection 1.3
+# Reflection 1.3
 For 6 nodes, the matrix has 6 x 6 = 36 cells. Out of those 36 cells, 17 cells are non-zero (16 for the 8 standard edges plus 1 for the self-loop; or 16 if excluding the self-loop). Because more than half the matrix is filled with wasted 0s, this shows that an adjacency list is much more memory-efficient than a matrix when dealing with sparse graphs where E is much smaller than V^2.
 
 ---
 
-### Section 1.4 — List vs. Matrix Comparison
+# Section 1.4 — List vs. Matrix Comparison
 
 | Operation | Adjacency List | Adjacency Matrix |
 | :--- | :--- | :--- |
@@ -103,16 +101,16 @@ For 6 nodes, the matrix has 6 x 6 = 36 cells. Out of those 36 cells, 17 cells ar
 | List all neighbors of u | O(deg(u)) | O(V) |
 | Visit every vertex and edge (full traversal) | O(V + E) | O(V^2) |
 
-#### Reflection 1.4
+# Reflection 1.4
 "For a graph with V vertices and E edges, checking one edge costs O(deg(u)) (or O(V)) on the list and O(1) on the matrix; listing a vertex's neighbors costs O(deg(u)) on the list and O(V) on the matrix."
 
 For a sparse graph, an adjacency list is preferable because it uses O(V + E) space instead of wasting O(V^2) memory on empty cells, and iterating over a node's neighbors only takes time proportional to its actual degree rather than scanning all V vertices.
 
 ---
 
-### Section 1.5 — Adjacency List with Integer Nodes
+# Section 1.5 — Adjacency List with Integer Nodes
 
-#### Hand Trace
+Hand Trace
 edges = { {0,1}, {0,2}, {1,3}, {2,3}, {4,5} }, n = 6
 
 | Node | Neighbors | Degree |
@@ -124,7 +122,7 @@ edges = { {0,1}, {0,2}, {1,3}, {2,3}, {4,5} }, n = 6
 | 4 | [5] | 1 |
 | 5 | [4] | 1 |
 
-#### buildGraph Implementation
+# buildGraph Implementation
 
 ```java
 public static Map<Integer, List<Integer>> buildGraph(int[][] edges) {
@@ -141,7 +139,7 @@ public static Map<Integer, List<Integer>> buildGraph(int[][] edges) {
 }
 ```
 
-#### Knowledge Check
+# Knowledge Check
 1. Why use putIfAbsent instead of put?
    Using put would overwrite an existing node's neighbor list with a brand-new empty list every time that node appears in another edge, erasing previously added neighbors.
 2. What exception would graph.get(node).add(x) throw if the node was never inserted?
@@ -153,7 +151,7 @@ public static Map<Integer, List<Integer>> buildGraph(int[][] edges) {
 
 ## Part 2 — BFS Traversal
 
-### Section 2.2 — Prediction Exercise
+# Section 2.2 — Prediction Exercise
 
 Graph: 1 --- 2 --- 3 with 4 attached to 2.
 
@@ -169,9 +167,9 @@ Graph: 1 --- 2 --- 3 with 4 attached to 2.
 
 ---
 
-### Section 2.3 — Trace Exercise
+# Section 2.3 — Trace Exercise
 
-#### Trace 1: Graph 1 - 2 - 3 with 4 attached to 2 (BFS from node 1)
+Trace 1: Graph 1 - 2 - 3 with 4 attached to 2 (BFS from node 1)
 
 | Step | Dequeue | Neighbors Enqueued | Queue After Step |
 | :--- | :---: | :---: | :---: |
@@ -183,7 +181,7 @@ Graph: 1 --- 2 --- 3 with 4 attached to 2.
 
 - Traversal order: 1 2 3 4
 
-#### Trace 2: Section 1.5 Graph (edges = {{0,1},{0,2},{1,3},{2,3},{4,5}}, BFS from node 0)
+Trace 2: Section 1.5 Graph (edges = {{0,1},{0,2},{1,3},{2,3},{4,5}}, BFS from node 0)
 
 | Step | Dequeue | Neighbors Enqueued | Queue After Step |
 | :--- | :---: | :---: | :---: |
@@ -198,7 +196,7 @@ Graph: 1 --- 2 --- 3 with 4 attached to 2.
 
 ---
 
-### Section 2.4 — BFS Implementation
+# Section 2.4 — BFS Implementation
 
 ```java
 public static void bfs(Map<Integer, List<Integer>> graph, int start) {
@@ -222,12 +220,12 @@ public static void bfs(Map<Integer, List<Integer>> graph, int start) {
 
 ---
 
-### Section 2.5 — Debugging Exercise
+# Section 2.5 — Debugging Exercise
 
 - Bug 1: Because there is no visited set tracking discovered nodes, the algorithm enters an infinite loop on any graph with a cycle, endlessly re-enqueuing and re-visiting the same nodes.
 - Bug 2: graph.get(current) throws a NullPointerException if start (or current) is not present as a key in graph (for example, an isolated node with 0 edges that was never added to the map).
 
-#### Corrected Version
+Corrected Version
 
 ```java
 if (!graph.containsKey(start)) return;
@@ -248,7 +246,7 @@ while (!queue.isEmpty()) {
 
 ---
 
-### Section 2.6 — BFS on an Adjacency Matrix
+# Section 2.6 — BFS on an Adjacency Matrix
 
 To use an adjacency matrix, replace the enhanced for loop with an index loop from 0 to V - 1 checking for 1s in the current node's row:
 
@@ -268,21 +266,21 @@ for (int neighbor = 0; neighbor < matrix.length; neighbor++) {
 
 ---
 
-### Section 2.7 — Complexity & Reflection
+# Section 2.7 — Complexity & Reflection
 
 | Metric | Value | Explanation |
 | :--- | :---: | :--- |
 | Time | O(V + E) | Every reachable vertex is enqueued and dequeued at most once (O(V)), and every edge is examined at most twice when scanning neighbor lists (O(E)). |
 | Space | O(V) | Both the visited set and the queue hold at most V vertices at any point during execution. |
 
-#### Reflection 2.7
+# Reflection 2.7
 BFS marks nodes as visited upon enqueuing so that other nodes at the same level do not add the same shared neighbor to the queue multiple times before it gets popped. If you wait to mark nodes on dequeue instead, duplicate copies of the same vertex will flood the queue, wasting memory and causing redundant work (and in dense graphs, degrading runtime exponentially).
 
 ---
 
 ## Coding Quiz
 
-### Question 1 — Adjacency Matrix (buildMatrix & degree)
+# Question 1 — Adjacency Matrix (buildMatrix & degree)
 
 ```java
 public static int[][] buildMatrix(int[][] edges, int n) {
@@ -307,7 +305,7 @@ public static int degree(int[][] matrix, int node) {
 
 ---
 
-### Question 2 — Adjacency List (matrixToList)
+# Question 2 — Adjacency List (matrixToList)
 
 ```java
 public static Map<Integer, List<Integer>> matrixToList(int[][] matrix) {
@@ -344,109 +342,3 @@ public static void bfs(Map<Integer, List<Integer>> graph, int start) {
     }
 }
 ```
-
----
-
-### Section 2.5 — Debugging Exercise
-
-* **Bug 1:** Because there is no `visited` set tracking discovered nodes, the algorithm enters an **infinite loop** on any graph with a cycle, endlessly re-enqueuing and re-visiting the same nodes.
-* **Bug 2:** `graph.get(current)` throws a **`NullPointerException`** if `start` (or `current`) is not present as a key in `graph` (for example, an isolated node with 0 edges that was never added to the map).
-
-#### Corrected Version
-
-```java
-if (!graph.containsKey(start)) return;
-Set<Integer> visited = new HashSet<>();
-visited.add(start);
-queue.add(start);
-
-while (!queue.isEmpty()) {
-    int current = queue.poll();
-    for (int neighbor : graph.getOrDefault(current, new ArrayList<>())) {
-        if (!visited.contains(neighbor)) {
-            visited.add(neighbor);
-            queue.add(neighbor);
-        }
-    }
-}
-```
-
----
-
-### Section 2.6 — BFS on an Adjacency Matrix
-
-To use an adjacency matrix, replace the enhanced `for` loop with an index loop from `0` to `V - 1` checking for `1`s in the current node's row:
-
-```java
-for (int neighbor = 0; neighbor < matrix.length; neighbor++) {
-    if (matrix[current][neighbor] == 1 && !visited.contains(neighbor)) {
-        visited.add(neighbor);
-        queue.add(neighbor);
-    }
-}
-```
-
-| Representation | How BFS Finds Neighbors of `current` | Total BFS Time |
-| :--- | :--- | :--- |
-| **Adjacency List** | Iterates directly over `graph.get(current)` (only actual neighbors) | **$O(V + E)$** |
-| **Adjacency Matrix** | Loops through all $V$ columns in row `current` checking `matrix[current][col] == 1` | **$O(V^2)$** |
-
----
-
-### Section 2.7 — Complexity & Reflection
-
-| Metric | Value | Explanation |
-| :--- | :---: | :--- |
-| **Time** | **$O(V + E)$** | Every reachable vertex is enqueued and dequeued at most once ($O(V)$), and every edge is examined at most twice when scanning neighbor lists ($O(E)$). |
-| **Space** | **$O(V)$** | Both the `visited` set and the `queue` hold at most $V$ vertices at any point during execution. |
-
-#### Reflection 2.7
-BFS marks nodes as `visited` upon **enqueuing** so that other nodes at the same level do not add the same shared neighbor to the queue multiple times before it gets popped. If you wait to mark nodes on dequeue instead, duplicate copies of the same vertex will flood the queue, wasting memory and causing redundant work (and in dense graphs, degrading runtime exponentially).
-
----
-
-## Coding Quiz
-
-### Question 1 — Adjacency Matrix (`buildMatrix` & `degree`)
-
-```java
-public static int[][] buildMatrix(int[][] edges, int n) {
-    int[][] matrix = new int[n][n];
-    for (int[] e : edges) {
-        matrix[e[0]][e[1]] = 1;
-        matrix[e[1]][e[0]] = 1;
-    }
-    return matrix;
-}
-
-public static int degree(int[][] matrix, int node) {
-    int count = 0;
-    for (int j = 0; j < matrix.length; j++) {
-        count += matrix[node][j];
-    }
-    return count;
-}
-```
-
-* **Running time of `degree`:** **$O(V)$**, because it scans all $V$ entries across `node`'s row. (An adjacency list computes degree in $O(1)$ using `list.size()`.)
-
----
-
-### Question 2 — Adjacency List (`matrixToList`)
-
-```java
-public static Map<Integer, List<Integer>> matrixToList(int[][] matrix) {
-    Map<Integer, List<Integer>> graph = new HashMap<>();
-    for (int i = 0; i < matrix.length; i++) {
-        graph.put(i, new ArrayList<>());
-        for (int j = 0; j < matrix.length; j++) {
-            if (matrix[i][j] == 1) {
-                graph.get(i).add(j);
-            }
-        }
-    }
-    return graph;
-}
-```
-
-* **Running time of `matrixToList`:** **$O(V^2)$**. It cannot be faster than $O(V^2)$ because an adjacency matrix has $V \times V$ cells and no index of where the `1`s are located, so every cell must be inspected even if the graph has zero edges.
