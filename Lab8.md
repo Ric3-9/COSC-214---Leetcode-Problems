@@ -61,7 +61,7 @@ The space complexity of an adjacency list is O(V + E), because it stores one lis
 
 (Note: For the self-loop c at V(1), matrix[1][1] is set to 1. If self-loops are excluded per the definition note, set matrix[1][1] to 0.)
 
-        | U (0) | V (1) | W (2) | X (3) | Y (4) | Z (5) |
+|       | U (0) | V (1) | W (2) | X (3) | Y (4) | Z (5) |
 | U (0) | 0     | 1     | 1     | 0     | 1     | 0     |
 | V (1) | 1     |1(or 0)| 0     | 0     | 0     | 1     |
 | W (2) | 1     | 0     | 0     | 1     | 1     | 1     |
