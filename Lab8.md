@@ -28,18 +28,16 @@ Note: A self-loop adds 2 to a vertex's degree in standard graph theory, or 1 to 
 ```java
 public static Map<String, List<String>> buildGraph() {
     Map<String, List<String>> graph = new HashMap<>();
-    for (String node : new String[]{"U","V","W","X","Y","Z"}) {
-        graph.put(node, new ArrayList<>());
-    }
-    graph.get("U").add("V"); graph.get("V").add("U"); // a
-    graph.get("V").add("Z"); graph.get("Z").add("V"); // b
-    graph.get("V").add("V");                          // c
-    graph.get("W").add("Z"); graph.get("Z").add("W"); // d
-    graph.get("X").add("Z"); graph.get("Z").add("X"); // e
-    graph.get("W").add("X"); graph.get("X").add("W"); // f
-    graph.get("U").add("W"); graph.get("W").add("U"); // g
-    graph.get("W").add("Y"); graph.get("Y").add("W"); // h
-    graph.get("U").add("Y"); graph.get("Y").add("U"); // j
+    for (String node : new String[]{"U","V","W","X","Y","Z"}) graph.put(node, new ArrayList<>());
+    /* a */ graph.get("U").add("V"); graph.get("V").add("U");
+    /* b */ graph.get("V").add("Z"); graph.get("Z").add("V");
+    /* c */ graph.get("V").add("V");
+    /* d */ graph.get("W").add("Z"); graph.get("Z").add("W");
+    /* e */ graph.get("X").add("Z"); graph.get("Z").add("X");
+    /* f */ graph.get("W").add("X"); graph.get("X").add("W");
+    /* g */ graph.get("U").add("W"); graph.get("W").add("U");
+    /* h */ graph.get("W").add("Y"); graph.get("Y").add("W");
+    /* j */ graph.get("U").add("Y"); graph.get("Y").add("U");
     return graph;
 }
 ```
@@ -147,7 +145,7 @@ Trace 2 (BFS from node 0 on Section 1.5 graph):
 | 3 | 2 | none | [3] |
 | 4 | 3 | none | [] |
 
-Order: 0 1 2 3. Nodes 4 and 5 are never visited because they are disconnected from node 0.
+Order: 0, 1, 2, 3. Nodes 4 and 5 are never visited because they are disconnected from node 0.
 
 ## Section 2.4
 
@@ -234,13 +232,10 @@ public static int[][] buildMatrix(int[][] edges, int n) {
 
 public static int degree(int[][] matrix, int node) {
     int count = 0;
-    for (int j = 0; j < matrix.length; j++) {
-        count += matrix[node][j];
-    }
+    for (int j = 0; j < matrix.length; j++) count += matrix[node][j];
     return count;
 }
 ```
-
 Runtime of degree: O(V), because it scans an entire row of length V.
 
 Question 2:
@@ -250,14 +245,9 @@ public static Map<Integer, List<Integer>> matrixToList(int[][] matrix) {
     Map<Integer, List<Integer>> graph = new HashMap<>();
     for (int i = 0; i < matrix.length; i++) {
         graph.put(i, new ArrayList<>());
-        for (int j = 0; j < matrix.length; j++) {
-            if (matrix[i][j] == 1) {
-                graph.get(i).add(j);
-            }
-        }
+        for (int j = 0; j < matrix.length; j++) if (matrix[i][j] == 1) graph.get(i).add(j);
     }
     return graph;
 }
 ```
-
 Runtime of matrixToList: O(V^2), because every cell in the V x V matrix must be checked.
