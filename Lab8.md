@@ -62,6 +62,7 @@ The space complexity of an adjacency list is O(V + E), because it stores one lis
 (Note: For the self-loop c at V(1), matrix[1][1] is set to 1. If self-loops are excluded per the definition note, set matrix[1][1] to 0.)
 
 |       | U (0) | V (1) | W (2) | X (3) | Y (4) | Z (5) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | U (0) | 0     | 1     | 1     | 0     | 1     | 0     |
 | V (1) | 1     |1(or 0)| 0     | 0     | 0     | 1     |
 | W (2) | 1     | 0     | 0     | 1     | 1     | 1     |
@@ -69,6 +70,7 @@ The space complexity of an adjacency list is O(V + E), because it stores one lis
 | Y (4) | 1     | 0     | 1     | 0     | 0     | 0     |
 | Z (5) | 0     | 1     | 1     | 1     | 0     | 0     |
 
+```java
 public static int[][] buildMatrix() {
     // Nodes: U=0, V=1, W=2, X=3, Y=4, Z=5
     int n = 6;
@@ -86,7 +88,7 @@ public static int[][] buildMatrix() {
     
     return matrix;
 }
-
+```
 #### Reflection 1.3
 For 6 nodes, the matrix has 6 x 6 = 36 cells. Out of those 36 cells, 17 cells are non-zero (16 for the 8 standard edges plus 1 for the self-loop; or 16 if excluding the self-loop). Because more than half the matrix is filled with wasted 0s, this shows that an adjacency list is much more memory-efficient than a matrix when dealing with sparse graphs where E is much smaller than V^2.
 
