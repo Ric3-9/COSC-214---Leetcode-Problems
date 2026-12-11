@@ -322,6 +322,7 @@ public static Map<Integer, List<Integer>> matrixToList(int[][] matrix) {
 
 - Running time of matrixToList: O(V^2). It cannot be faster than O(V^2) because an adjacency matrix has V x V cells and no index of where the 1s are located, so every cell must be inspected even if the graph has zero edges.
 
+```java
 public static void bfs(Map<Integer, List<Integer>> graph, int start) {
     if (!graph.containsKey(start)) return;
     Set<Integer> visited = new HashSet<>();
