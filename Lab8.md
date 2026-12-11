@@ -1,6 +1,6 @@
-## Section 1.1 — Edge List
+## Section 1.1
 
-| Edge | Connects |
+| Edge | Node 1 - Node 2 |
 | :--- | :--- |
 | a | U — V |
 | b | V — Z |
@@ -12,7 +12,7 @@
 | h | W — Y |
 | j | U — Y |
 
-## Section 1.2 — Adjacency List
+## Section 1.2
 
 | Node | Neighbors | Degree |
 | :--- | :--- | :--- |
@@ -26,7 +26,7 @@
 Note: A self-loop adds 2 to a vertex's degree in standard graph theory, or 1 to the list size if added once.
 
 ```java
-public static Map<String, List<String>> buildGraphUVWXYZ() {
+public static Map<String, List<String>> buildGraph() {
     Map<String, List<String>> graph = new HashMap<>();
     for (String node : new String[]{"U","V","W","X","Y","Z"}) {
         graph.put(node, new ArrayList<>());
@@ -46,7 +46,7 @@ public static Map<String, List<String>> buildGraphUVWXYZ() {
 
 Reflection: Space complexity is O(V + E) because we store V lists and 2E total neighbor entries. Each edge appears twice because undirected edges work in both directions.
 
-## Section 1.3 — Adjacency Matrix
+## Section 1.3
 
 | | U (0) | V (1) | W (2) | X (3) | Y (4) | Z (5) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -74,9 +74,9 @@ public static int[][] buildMatrix() {
 }
 ```
 
-Reflection 1.3: The matrix has 36 cells total and 17 non-zero cells (16 without the self-loop). Because most cells are empty 0s, an adjacency list saves memory on sparse graphs.
+Reflection: The matrix has 36 cells total and 17 non-zero cells (16 without the self-loop). Because most cells are empty 0s, an adjacency list saves memory on sparse graphs.
 
-## Section 1.4 — List vs. Matrix Comparison
+## Section 1.4
 
 | Operation | Adjacency List | Adjacency Matrix |
 | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ Reflection 1.3: The matrix has 36 cells total and 17 non-zero cells (16 without 
 
 Reflection: Checking one edge costs O(deg(u)) on the list and O(1) on the matrix; listing neighbors costs O(deg(u)) on the list and O(V) on the matrix. Choose an adjacency list for sparse graphs because it avoids wasting O(V^2) space on empty cells.
 
-## Section 1.5 — Integer Nodes
+## Section 1.5
 
 | Node | Neighbors | Degree |
 | :--- | :--- | :--- |
@@ -117,13 +117,13 @@ Knowledge Check:
 2. Calling graph.get(node).add(x) on a missing node throws a NullPointerException.
 3. getOrDefault returns a temporary list without saving it into the map, so added edges are lost.
 
-## Section 2.2 — Prediction Exercise
+## Section 2.2
 
 1. Starting from 1: 1, 2, 3, 4
 2. Degrees: Node 1 = 1, Node 2 = 3 (highest), Node 3 = 1, Node 4 = 1
 3. Starting from 3: 3, 2, 1, 4. It differs because BFS visits nodes in order of distance from the starting node.
 
-## Section 2.3 — Trace Exercise
+## Section 2.3
 
 Trace 1 (BFS from node 1):
 
@@ -149,7 +149,7 @@ Trace 2 (BFS from node 0 on Section 1.5 graph):
 
 Order: 0 1 2 3. Nodes 4 and 5 are never visited because they are disconnected from node 0.
 
-## Section 2.4 — BFS Implementation
+## Section 2.4
 
 ```java
 public static void bfs(Map<Integer, List<Integer>> graph, int start) {
@@ -171,7 +171,7 @@ public static void bfs(Map<Integer, List<Integer>> graph, int start) {
 }
 ```
 
-## Section 2.5 — Debugging Exercise
+## Section 2.5
 
 - Bug 1: Missing a visited set causes an infinite loop on graphs with cycles.
 - Bug 2: graph.get(current) throws a NullPointerException if a node has no edges and is not in the map.
@@ -193,7 +193,7 @@ while (!queue.isEmpty()) {
 }
 ```
 
-## Section 2.6 — BFS on an Adjacency Matrix
+## Section 2.6
 
 ```java
 for (int neighbor = 0; neighbor < matrix.length; neighbor++) {
@@ -204,19 +204,19 @@ for (int neighbor = 0; neighbor < matrix.length; neighbor++) {
 }
 ```
 
-| Representation | Neighbor Lookup | Total Time |
+| Adjacency | Neighbor Lookup | Time Complexity |
 | :--- | :--- | :--- |
-| Adjacency List | Iterates only actual neighbors | O(V + E) |
-| Adjacency Matrix | Scans all V columns in row | O(V^2) |
+| List | Iterates only actual neighbors | O(V + E) |
+| Matrix | Scans all V columns in row | O(V^2) |
 
-## Section 2.7 — Complexity & Reflection
+## Section 2.7
 
-| Metric | Value | Explanation |
+| Complexity | Value | Explanation |
 | :--- | :---: | :--- |
 | Time | O(V + E) | Each node is queued once; each edge is checked at most twice. |
 | Space | O(V) | The visited set and queue hold at most V nodes. |
 
-Reflection 2.7: Marking nodes visited upon enqueuing prevents duplicate entries in the queue. Marking on dequeue lets multiple neighbors enqueue the same node before it is processed, wasting memory and time.
+Reflection: Marking nodes visited upon enqueuing prevents duplicate entries in the queue. Marking on dequeue lets multiple neighbors enqueue the same node before it is processed, wasting memory and time.
 
 ## Coding Quiz
 
