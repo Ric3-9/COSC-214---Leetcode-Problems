@@ -169,7 +169,7 @@ public static void bfs(Map<Integer, List<Integer>> graph, int start) {
 
 ## Section 2.5
 
-- Bug 1: Missing a visited set causes a loop on graphs with cycles.
+- Bug 1: Missing a visited set causes an infinite loop on graphs with cycles.
 - Bug 2: graph.get(current) throws a NullPointerException if a node has no edges and is not in the map.
 
 ```java
