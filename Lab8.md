@@ -143,7 +143,7 @@ Trace 2:
 | 3 | 2 | — | [3] |
 | 4 | 3 | — | [] |
 
-Order: 0, 1, 2, 3. Nodes 4 and 5 are never visited because they are disconnected from node 0.
+Order: 0, 1, 2, 3. Nodes 4 and 5 are never visited because they are not connected to node 0.
 
 ## Section 2.4
 
@@ -169,7 +169,7 @@ public static void bfs(Map<Integer, List<Integer>> graph, int start) {
 
 ## Section 2.5
 
-- Bug 1: Missing a visited set causes an infinite loop on graphs with cycles.
+- Bug 1: Missing a visited set causes a loop on graphs with cycles.
 - Bug 2: graph.get(current) throws a NullPointerException if a node has no edges and is not in the map.
 
 ```java
@@ -217,7 +217,6 @@ Reflection: Marking nodes visited upon enqueuing prevents duplicate entries in t
 ## Coding Quiz
 
 Question 1:
-
 ```java
 public static int[][] buildMatrix(int[][] edges, int n) {
     int[][] matrix = new int[n][n];
@@ -237,7 +236,6 @@ public static int degree(int[][] matrix, int node) {
 Runtime of degree: O(V), because it scans an entire row of length V.
 
 Question 2:
-
 ```java
 public static Map<Integer, List<Integer>> matrixToList(int[][] matrix) {
     Map<Integer, List<Integer>> graph = new HashMap<>();
